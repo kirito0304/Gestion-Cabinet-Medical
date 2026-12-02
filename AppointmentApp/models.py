@@ -37,4 +37,6 @@ class Appointment(models.Model):
         constraints = [
             models.UniqueConstraint(fields=['doctor', 'appointment_date'], name='unique_appointment_per_doctor',violation_error_message="This doctor already has an appointment at this date and time.")
         ]
+    def __str__(self):
+        return f"Appointment with Dr. {self.doctor.first_name} {self.doctor.last_name} for {self.patient.first_name} {self.patient.last_name} on {self.appointment_date.strftime('%Y-%m-%d %H:%M')}"
 
