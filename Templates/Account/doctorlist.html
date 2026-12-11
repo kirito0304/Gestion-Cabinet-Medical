@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">    
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Doctor List</title>
+    </head>
+    <body>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>License Number</th>
+                    <th>Doctor</th>
+                    <th>Phone Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doctor in doctors %}
+                <tr>
+                    <td>{{ doctor.license_number }}</td>
+                    <td>{{ doctor.username}}</td>
+                    
+                    <td>{{ doctor.phone_number }}</td>
+                    <td><a href="{% url 'doctor_detail' doctor.id %}">Details</a></td>
+                </tr>
+                {% endfor %}
+                
+            </tbody>
+        </table>
+    </body>
+   
+
+</html>

@@ -37,7 +37,7 @@ class Patient(User):
     national_id = models.CharField(max_length=8, unique=True, validators=[RegexValidator(regex=r'^\d{8}$', message='National ID must be 8 digits.')])
     phone_number = models.CharField(max_length=8, validators=[number_validator])
     date_of_birth = models.DateField(validators=[date_validator])
-    class Meta:
+    class Meta(AbstractUser.Meta):
         verbose_name = "Patient"
         verbose_name_plural = "Patients"
     def __str__(self):
